@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Ancien prototype JS gardé comme référence (à porter en TS, tâches 2 et 5).
+    "prototype/**",
+    "src/generated/**",
   ]),
 ]);
 
