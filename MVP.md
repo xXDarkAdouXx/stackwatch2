@@ -12,7 +12,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fini
 
 | # | Tâche | État |
 |---|---|---|
-| 1 | Socle du projet + déploiement | [~] |
+| 1 | Socle du projet (local) | [x] |
 | 2 | Parseurs `package.json` / `requirements.txt` | [ ] |
 | 3 | Route API d'analyse (registres, cache, classement) | [ ] |
 | 4 | Écran d'analyse | [ ] |
@@ -23,16 +23,16 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fini
 
 ---
 
-## 1. Socle du projet + déploiement
+## 1. Socle du projet (local)
 
 - [x] Créer le projet Next.js (TypeScript strict, App Router, Tailwind)
 - [x] Ajouter Prisma, Zod et Vitest
-- [ ] Créer le projet Supabase (région Europe) ; `DATABASE_URL` et les clés dans `.env`
+- [x] Créer le projet Supabase (région Europe) ; `DATABASE_URL` dans `.env` (connexion vérifiée)
 - [x] `.env` dans `.gitignore`, `.env.example` commité
-- [ ] Dépôt GitHub + projet Vercel connecté
+- [x] Dépôt GitHub (`xXDarkAdouXx/stackwatch2`)
 - [x] Menu commun : Analyse · Projets · Catalogue (pages vides)
 
-**Fini quand** : la page d'accueil est en ligne sur l'URL Vercel, et `npm test` passe.
+**Fini quand** : le site tourne en local (`npm run dev`) et `npm test` passe.
 
 ## 2. Parseurs
 
@@ -98,6 +98,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fini
 
 ## 8. Test de bout en bout + README
 
+- [ ] Projet Vercel connecté au dépôt, `DATABASE_URL` (Transaction pooler, port 6543) dans ses variables
 - [ ] Playwright : parcours A complet
 - [ ] GitHub Actions : tests à chaque push
 - [ ] `/api/health` (base + registres)
@@ -127,5 +128,6 @@ Vulnérabilités (OSV) · résumé des changelogs par IA · `pyproject.toml` / `
 | Date | Décision | Raison |
 |---|---|---|
 | 2026-12-15 | Prisma 7 : config dans `prisma7.config.ts`, client généré dans `src/generated/prisma` (ignoré par Git, régénéré par `postinstall`) | Comportement par défaut de Prisma 7 |
+| 2026-12-15 | Mise en ligne sur Vercel reportée à la tâche 8 ; le site tourne en local d'ici là | Choix de ne pas mettre en ligne pour le moment |
 | 2026-12-15 | Ancien code JS gardé dans `prototype/`, exclu du lint | Référence pour les tâches 2 et 5, à supprimer ensuite |
 | 2026-12-15 | `npm audit` : 3 alertes « high » dans `effect`, dépendance du CLI `prisma` (outil de dev, pas embarqué dans le site) | Seul correctif proposé : revenir à Prisma 6 ; à surveiller |
